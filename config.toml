@@ -1,5 +1,7 @@
 [bootstrap.packages]
+"brew:awscli" = "latest"
 "brew:bat" = "latest"
+"brew:bubblewrap" = "latest"
 "brew:chafa" = "latest"
 "brew:fd" = "latest"
 "brew:fish" = "latest"
@@ -7,6 +9,7 @@
 "brew:git-delta" = "latest"
 "brew:gitnr" = "latest"
 "brew:herdr" = "latest"
+"brew:jq" = "latest"
 "brew:ripgrep" = "latest"
 "brew:sk" = "latest"
 "brew:starship" = "latest"
@@ -46,12 +49,10 @@ credential_command = "gh auth token"
 auto = true
 
 [tools]
-apm = "latest"
-bitwarden = "latest"
 fnox = { version = "latest", workflow = "release.yml" }
 "npm:@playwright/cli" = "latest"
-uv = "latest"
 #
+apm = "latest"
 "aqua:neovim/neovim" = "0.12"
 biome = "latest"
 "github:docker/docker-language-server" = "latest"

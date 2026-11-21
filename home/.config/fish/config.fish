@@ -1,9 +1,10 @@
+fish_add_path --path ~/.local/bin
+
 if status is-interactive
-    set --global fish_greeting ""
-
-    fish_config theme choose --color-theme=dark catppuccin-mocha
-
     mise activate fish | source
+
+    set --global fish_greeting ""
+    fish_config theme choose --color-theme=dark catppuccin-mocha
 
     function _source_if_available --argument-names executable
         if type --query $executable
@@ -35,3 +36,4 @@ if status is-interactive
 else
     mise activate fish --shims | source
 end
+

@@ -1,0 +1,1 @@
+tombi completion fish | source

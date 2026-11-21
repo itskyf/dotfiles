@@ -58,14 +58,21 @@ fzf.setup({
 })
 
 -- Ctrl-P follows the common Quick Open convention used by many editors.
+vim.keymap.set("n", "<C-l>", fzf.live_grep, { desc = "Search text in project" })
 vim.keymap.set("n", "<C-p>", fzf.global, { desc = "Find files, buffers, symbols" })
 vim.keymap.set("n", "<leader>sf", fzf.blines, { desc = "Find lines in buffer" })
-vim.keymap.set("n", "<leader>sp", fzf.live_grep, { desc = "Search text in project" })
 vim.keymap.set("n", "<leader>sg", fzf.grep_cword, { desc = "Grep word under cursor in project" })
 vim.keymap.set("x", "<leader>sg", fzf.grep_visual, { desc = "Grep selection in project" })
 
 -- File tree
-require("nvim-tree").setup()
+require("nvim-tree").setup({
+	tab = {
+		sync = {
+			open = true,
+			close = true
+		}
+	}
+})
 vim.keymap.set("n", "<leader>e", vim.cmd.NvimTreeToggle, { desc = "Toggle file tree" })
 
 -- Install parsers only for opened filetypes.

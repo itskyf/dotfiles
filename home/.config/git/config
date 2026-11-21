@@ -16,7 +16,12 @@
 [user]
 	email = 40734986+itskyf@users.noreply.github.com
 	name = Kỳ
-	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIjhfOBuo0a9bONBGLwD4wNI3DWRPkpP09+AO13sk7KF
+	signingKey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIjhfOBuo0a9bONBGLwD4wNI3DWRPkpP09+AO13sk7KF
+
+[includeIf "hasconfig:remote.*.url:https://github.com/cbtw-vn/**"]
+	path = cbtw.inc
+[includeIf "hasconfig:remote.*.url:https://github.com/anh-phamky_cbtw/**"]
+	path = cbtw.inc
 
 [credential "https://github.com"]
 	helper =
