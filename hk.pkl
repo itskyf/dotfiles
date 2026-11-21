@@ -1,25 +1,45 @@
-amends "package://github.com/jdx/hk/releases/download/v2.5.0/hk@2.5.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.5.0/hk@2.5.0#/Builtins.pkl"
+// Step dependency ordering (applies to mutating hooks like `fix` and `pre-commit`):
+// - Auto-fixing linter + formatter -> linter first, formatter last (`formatter` depends on `linter`),
+//   so the formatter normalizes any edits made by the linter's auto-fix.
+// - Read-only linter + formatter -> formatter first, linter last (`linter` depends on `formatter`),
+//   so formatting still runs when lint warns and line numbers match the final formatted file.
+// - `hooks["check"]` (used in CI) clears all `depends` so read-only checks run in parallel
+//   and report every lint and format issue in a single pass.
+
+amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
 
 steps {
   // Data Formats
-  ["tombi"] = Builtins.tombi
-  ["tombi-format"] = (Builtins.tombi_format) {
-    depends = "tombi"
+  ["tombi-format"] = Builtins.tombi_format
+  ["tombi"] = (Builtins.tombi) {
+    depends = "tombi-format"
   }
+
+  // Markdown
+  ["rumdl"] = Builtins.rumdl
+
   // JavaScript/TypeScript
   ["biome"] = (Builtins.biome) {
-    glob = super.glob + List(
-      "**/*.md",
-      "**/*.yaml",
-      "**/*.yml",
-    )
+    depends = "rumdl"
+    glob = super.glob + List("**/*.md", "**/*.yaml", "**/*.yml")
   }
+
+  // Secrets
+  ["kingfisher"] = Builtins.kingfisher
+
   // Lua
-  ["selene"] = Builtins.selene
-  ["stylua"] = (Builtins.stylua) {
-    depends = "selene"
+  ["stylua"] = Builtins.stylua
+  ["selene"] = (Builtins.selene) {
+    depends = "stylua"
   }
+
+  // Shell
+  ["shfmt"] = Builtins.shfmt
+  ["shellcheck"] = (Builtins.shellcheck) {
+    depends = "shfmt"
+  }
+
   // Special Purpose
   ["byte-order-marker"] = Builtins.byte_order_marker
   ["check-added-large-files"] = Builtins.check_added_large_files
@@ -38,6 +58,18 @@ steps {
 }
 
 hooks {
+  ["check"] {
+    steps {
+      for (name, step in module.steps) {
+        when (step is Step && !step.depends.isEmpty) {
+          [name] = (step) {
+            depends = List()
+          }
+        }
+      }
+    }
+  }
+
   ["commit-msg"] {
     steps {
       ["conventional-commit"] = Builtins.check_conventional_commit

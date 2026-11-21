@@ -1,6 +1,6 @@
 [tools]
 "aqua:Kampfkarren/selene" = "latest"
 biome = "latest"
-hk = { version = "latest" }
+hk = "latest"
 stylua = "latest"
 tombi = "latest"
