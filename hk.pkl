@@ -1,10 +1,7 @@
-// Step dependency ordering (applies to mutating hooks like `fix` and `pre-commit`):
-// - Auto-fixing linter + formatter -> linter first, formatter last (`formatter` depends on `linter`),
-//   so the formatter normalizes any edits made by the linter's auto-fix.
-// - Read-only linter + formatter -> formatter first, linter last (`linter` depends on `formatter`),
-//   so formatting still runs when lint warns and line numbers match the final formatted file.
-// - `hooks["check"]` (used in CI) clears all `depends` so read-only checks run in parallel
-//   and report every lint and format issue in a single pass.
+// Dependency order (mutating hooks: `fix`, `pre-commit`):
+// - Auto-fixing linter -> formatter (formatter normalizes linter edits)
+// - Formatter -> read-only linter (lint checks the final formatted file)
+// - `hooks["check"]` clears `depends` so read-only/CI checks run in parallel
 
 amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
