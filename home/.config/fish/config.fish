@@ -36,4 +36,3 @@ if status is-interactive
 else
     mise activate fish --shims | source
 end
-

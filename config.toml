@@ -7,6 +7,7 @@
 "brew:fish" = "latest"
 "brew:gh" = "latest"
 "brew:git-delta" = "latest"
+"brew:git-lfs" = "latest"
 "brew:gitnr" = "latest"
 "brew:herdr" = "latest"
 "brew:jq" = "latest"
@@ -15,12 +16,19 @@
 "brew:starship" = "latest"
 "brew:topgrade" = "latest"
 "brew:zoxide" = "latest"
+# https://github.com/nvim-treesitter/nvim-treesitter#requirements
+curl = { os = "linux" }
+gcc = { os = "linux" }
+tar = { os = "linux" }
 # Official Node.js 25+ Linux binaries require libatomic at runtime.
 # https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
-"apt:libatomic1" = "latest"
-"dnf:libatomic" = "latest"
+libatomic = { os = "linux", names = { apt = "libatomic1" } }
+openssh = { os = "linux", names = { apt = "openssh-client", dnf = "openssh-clients" } }
+podman = { os = "linux" }
 
-[bootstrap.repos]
+[bootstrap.services]
+"podman.socket" = { scope = "user" }
+"ssh-agent.socket" = { scope = "user" }
 
 [dotfile_groups.home]
 root = "home"
@@ -64,3 +72,4 @@ node = "latest"
 "npm:yaml-language-server" = "latest"
 tombi = "latest"
 tree-sitter = "latest"
+bitwarden = "latest"

@@ -1,28 +1,28 @@
 {
-  "plugins": {
-    "catppuccin": {
-      "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
-      "src": "https://github.com/catppuccin/nvim"
-    },
-    "fzf-lua": {
-      "rev": "a8312697c30b4d3b110fa3dc56e3699107aed9a0",
-      "src": "https://github.com/ibhagwan/fzf-lua"
-    },
-    "mini.icons": {
-      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
-      "src": "https://github.com/nvim-mini/mini.icons"
-    },
-    "nvim-lspconfig": {
-      "rev": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
-      "src": "https://github.com/neovim/nvim-lspconfig"
-    },
-    "nvim-tree.lua": {
-      "rev": "6e539e91302d2e201b078a45d214177140134523",
-      "src": "https://github.com/nvim-tree/nvim-tree.lua"
-    },
-    "nvim-treesitter": {
-      "rev": "37e52c733ada9d8d544d53a763140ef1ba404353",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
-    }
-  }
+	"plugins": {
+		"catppuccin": {
+			"rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
+			"src": "https://github.com/catppuccin/nvim"
+		},
+		"fzf-lua": {
+			"rev": "a3b5e6bebcc604d0286fffa1c4eb05b066a2a198",
+			"src": "https://github.com/ibhagwan/fzf-lua"
+		},
+		"mini.icons": {
+			"rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+			"src": "https://github.com/nvim-mini/mini.icons"
+		},
+		"nvim-lspconfig": {
+			"rev": "f3734e9e8c25ca94196296d53d3bc861057a1582",
+			"src": "https://github.com/neovim/nvim-lspconfig"
+		},
+		"nvim-tree.lua": {
+			"rev": "5e2baa1eac757e25d707e926348524e7ae3b2b81",
+			"src": "https://github.com/nvim-tree/nvim-tree.lua"
+		},
+		"nvim-treesitter": {
+			"rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
+			"src": "https://github.com/nvim-treesitter/nvim-treesitter"
+		}
+	}
 }

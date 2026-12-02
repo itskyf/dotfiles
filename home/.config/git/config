@@ -13,15 +13,18 @@
 	diffFilter = delta --color-only
 [merge]
 	conflictStyle = zdiff3
-[user]
-	email = 40734986+itskyf@users.noreply.github.com
-	name = Kỳ
-	signingKey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIjhfOBuo0a9bONBGLwD4wNI3DWRPkpP09+AO13sk7KF
 
-[includeIf "hasconfig:remote.*.url:https://github.com/cbtw-vn/**"]
-	path = cbtw.inc
-[includeIf "hasconfig:remote.*.url:https://github.com/anh-phamky_cbtw/**"]
-	path = cbtw.inc
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[hook "hk-commit-msg"]
+	command = PATH=\"$PATH\":~/.local/bin ~/.local/bin/mise x hk -- hk run commit-msg --from-hook
+	event = commit-msg
+[hook "hk-pre-commit"]
+	command = PATH=\"$PATH\":~/.local/bin ~/.local/bin/mise x hk -- hk run pre-commit --from-hook --staged
+	event = pre-commit
 
 [credential "https://github.com"]
 	helper =
@@ -29,3 +32,12 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !/home/linuxbrew/.linuxbrew/bin/gh auth git-credential
+
+[user]
+	email = 40734986+itskyf@users.noreply.github.com
+	name = Kỳ
+	signingKey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIjhfOBuo0a9bONBGLwD4wNI3DWRPkpP09+AO13sk7KF
+[includeIf "hasconfig:remote.*.url:https://github.com/cbtw-vn/**"]
+	path = cbtw.inc
+[includeIf "hasconfig:remote.*.url:https://github.com/anh-phamky_cbtw/**"]
+	path = cbtw.inc
