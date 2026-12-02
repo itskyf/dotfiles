@@ -70,7 +70,7 @@ powershell.exe)
 		-NoProfile \
 		-NonInteractive \
 		-Command \
-		'[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false); $text = [Console]::In.ReadToEnd(); Set-Clipboard -Value $text'
+		"[Console]::InputEncoding = [System.Text.UTF8Encoding]::new(\$false); \$text = [Console]::In.ReadToEnd(); Set-Clipboard -Value \$text"
 	;;
 *)
 	"${clipboard_command}"
