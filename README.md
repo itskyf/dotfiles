@@ -8,8 +8,8 @@ Install mise and review any existing `~/.config/mise` and conflicting dotfiles b
 Authenticate GitHub before completing bootstrap to access the private repository:
 
 ```shell
-mise bootstrap --adopt itskyf/dotfiles --only packages,dotfiles
-MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth login --hostname github.com --git-protocol https --web
+mise bootstrap --adopt itskyf/dotfiles --only packages,dotfiles --yes
+MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth login --hostname github.com --git-protocol https
 mise bootstrap
 ```
 
