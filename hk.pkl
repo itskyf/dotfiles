@@ -1,10 +1,10 @@
 // Dependency order (mutating hooks: `fix`, `pre-commit`):
-// - Auto-fixing linter -> formatter (formatter normalizes linter edits)
-// - Formatter -> read-only linter (lint checks the final formatted file)
-// - `hooks["check"]` clears `depends` so read-only/CI checks run in parallel
+// - Auto-fixing linter: formatter (formatter normalizes linter edits)
+// - Formatter: read-only linter (lint checks the final formatted file)
+// `hooks["check"]` clears `depends` so read-only/CI checks run in parallel
 
-amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
 
 steps {
   // Data Formats
