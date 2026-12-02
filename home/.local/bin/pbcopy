@@ -7,7 +7,7 @@ set -o pipefail
 readonly program_name="${0##*/}"
 
 show_help() {
-	cat << EOF
+	cat <<EOF
 Usage: ${program_name} [--help]
 
 Copy UTF-8 text from standard input to the system clipboard.
@@ -58,7 +58,7 @@ else
 	exit 1
 fi
 
-if ! command -v "${clipboard_command}" > /dev/null 2>&1; then
+if ! command -v "${clipboard_command}" >/dev/null 2>&1; then
 	printf 'Error: %s was not found in PATH.\n' "${clipboard_command}" >&2
 	exit 127
 fi

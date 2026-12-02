@@ -3,5 +3,8 @@
 biome = "latest"
 hk = "latest"
 kingfisher = "latest"
+rumdl = "latest"
+shellcheck = "latest"
+shfmt = "latest"
 stylua = "latest"
 tombi = "latest"
