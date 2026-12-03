@@ -31,7 +31,7 @@ git rm home/.config/example/config
 mise dot apply --prune
 ```
 
-For whole-directory links such as `~/.apm` and `~/.config/nvim`, run `mise dot unapply <directory>` before removing the corresponding group entry and source.
+For whole-directory links such as `~/.config/fish` and `~/.config/nvim`, run `mise dot unapply <directory>` before removing the corresponding group entry and source.
 
 Review changes before committing:
 
@@ -41,7 +41,7 @@ git status --short
 git diff
 git add --all
 git diff --cached
-git commit --message "Update dotfiles"
+git commit --message "chore: update dotfiles"
 ```
 
 ## Update

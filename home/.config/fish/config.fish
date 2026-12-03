@@ -24,11 +24,6 @@ if status is-interactive
     if test -n "$XDG_RUNTIME_DIR"
         set --local agent_socket "$XDG_RUNTIME_DIR/ssh-agent.socket"
 
-        # if not test -S "$agent_socket"
-        #     and set --query WSL_DISTRO_NAME
-        #     set agent_socket "$XDG_RUNTIME_DIR/bitwarden-ssh-agent.sock"
-        # end
-
         if test -S "$agent_socket"
             set --global --export SSH_AUTH_SOCK "$agent_socket"
         end
