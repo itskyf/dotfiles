@@ -36,3 +36,7 @@ if status is-interactive
 else
     mise activate fish --shims | source
 end
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/anhphamky/.local/bin" $PATH

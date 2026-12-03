@@ -108,6 +108,13 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- LSP configuration
+vim.lsp.config("biome", {
+	workspace_required = false,
+	root_dir = function(bufnr, on_dir)
+		on_dir(vim.fs.root(bufnr, { "biome.json", "biome.jsonc" }))
+	end,
+})
+
 vim.lsp.config("emmylua_ls", {
 	settings = {
 		emmylua = {

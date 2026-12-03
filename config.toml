@@ -56,11 +56,10 @@ credential_command = "gh auth token"
 [settings.self_update]
 auto = true
 
+[shell_alias]
+devcontainer = "devcontainer --docker-path podman"
+
 [tools]
-fnox = { version = "latest", workflow = "release.yml" }
-"npm:@playwright/cli" = "latest"
-#
-apm = "latest"
 "aqua:neovim/neovim" = "0.12"
 biome = "latest"
 "github:docker/docker-language-server" = "latest"
@@ -73,3 +72,8 @@ node = "latest"
 tombi = "latest"
 tree-sitter = "latest"
 bitwarden = "latest"
+devcontainer-cli = "latest"
+fnox = { version = "latest" }
+"github:conao3/rust-awscli" = "latest"
+"npm:@playwright/cli" = "latest"
+twg = "latest"
