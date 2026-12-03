@@ -20,18 +20,18 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 [hook "hk-commit-msg"]
-	command = PATH=\"$PATH\":~/.local/bin ~/.local/bin/mise x hk -- hk run commit-msg --from-hook
+	command = mise exec hk -- hk run commit-msg --from-hook
 	event = commit-msg
 [hook "hk-pre-commit"]
-	command = PATH=\"$PATH\":~/.local/bin ~/.local/bin/mise x hk -- hk run pre-commit --from-hook --staged
+	command = mise exec hk -- hk run pre-commit --from-hook --staged
 	event = pre-commit
 
 [credential "https://github.com"]
 	helper =
-	helper = !/home/linuxbrew/.linuxbrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper =
-	helper = !/home/linuxbrew/.linuxbrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 
 [user]
 	email = 40734986+itskyf@users.noreply.github.com
