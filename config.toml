@@ -56,9 +56,6 @@ credential_command = "gh auth token"
 [settings.self_update]
 auto = true
 
-[shell_alias]
-devcontainer = "devcontainer --docker-path podman"
-
 [tools]
 "aqua:neovim/neovim" = "0.12"
 biome = "latest"
