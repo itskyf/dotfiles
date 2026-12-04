@@ -1,0 +1,50 @@
+{
+	"env": {
+		"CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
+		"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+	},
+	"model": "haiku",
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "[ -n \"$CLAUDE_ENV_FILE\" ] && echo 'eval \"$(mise hook-env --shell bash)\"' >> \"$CLAUDE_ENV_FILE\"; true"
+					}
+				]
+			}
+		]
+	},
+	"enabledPlugins": {
+		"aws-core@claude-plugins-official": true,
+		"cc-plugin-telemetry@builtin": false,
+		"codebase-documentor-for-aws@agent-plugins-for-aws": true,
+		"databases-on-aws@agent-plugins-for-aws": true,
+		"deploy-on-aws@agent-plugins-for-aws": true,
+		"ponytail@ponytail": true
+	},
+	"extraKnownMarketplaces": {
+		"agent-plugins-for-aws": {
+			"source": {
+				"source": "github",
+				"repo": "awslabs/agent-plugins"
+			}
+		},
+		"ponytail": {
+			"source": {
+				"source": "github",
+				"repo": "DietrichGebert/ponytail"
+			}
+		}
+	},
+	"modelSettings": {
+		"claude-opus-5-5": {
+			"effortLevel": "high"
+		},
+		"claude-sonnet-5-5": {
+			"effortLevel": "high"
+		}
+	},
+	"theme": "auto"
+}

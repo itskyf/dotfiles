@@ -1,5 +1,4 @@
 [bootstrap.packages]
-"brew:awscli" = "latest"
 "brew:bat" = "latest"
 "brew:bubblewrap" = "latest"
 "brew:chafa" = "latest"
@@ -68,9 +67,9 @@ node = "latest"
 "npm:yaml-language-server" = "latest"
 tombi = "latest"
 tree-sitter = "latest"
+aws = "latest"
 bitwarden = "latest"
 devcontainer-cli = "latest"
 fnox = { version = "latest" }
-"github:conao3/rust-awscli" = "latest"
 "npm:@playwright/cli" = "latest"
 twg = "latest"
