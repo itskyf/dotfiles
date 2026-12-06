@@ -54,7 +54,7 @@ Run the following once in Bash as your normal Linux user, not with sudo. Enter a
   credential="$credential_dir/oo7.keyring-encryption-password"
   mkdir --parents "$credential_dir" || exit 1
 
-  if test ! -e "$credential"; then
+  if ! test -e "$credential"; then
     systemd-ask-password --no-newline "oo7 keyring password:" |
       systemd-creds encrypt --user --name=oo7.keyring-encryption-password - "$credential" ||
       exit 1
@@ -88,10 +88,15 @@ After Secret Service is available and unlocked, run:
 mise bootstrap --only services --yes
 MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth login --hostname github.com --git-protocol https
 MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth status --hostname github.com
+```
+
+Verify that GitHub CLI reports `(keyring)`, not a token stored in a configuration file, before completing bootstrap:
+
+```shell
 mise bootstrap
 ```
 
-Verify that GitHub CLI reports `(keyring)`, not a token stored in a configuration file, before running the final bootstrap. On WSL, repeat the status check after `wsl --shutdown` and reopening Fedora to verify persistent storage and automatic unlock.
+On WSL, repeat the status check after `wsl --shutdown` and reopening Fedora to verify persistent storage and automatic unlock.
 
 If migrating from an existing plaintext token, authenticate again and verify keyring storage. See [GitHub CLI authentication documentation](https://cli.github.com/manual/gh_auth_login).
 
