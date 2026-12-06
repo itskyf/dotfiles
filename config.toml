@@ -22,10 +22,14 @@ tar = { os = "linux" }
 # Official Node.js 25+ Linux binaries require libatomic at runtime.
 # https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
 libatomic = { os = "linux", names = { apt = "libatomic1" } }
+# Debian/Ubuntu rust-oo7 only provides the Rust library, not the daemon.
+# https://tracker.debian.org/pkg/rust-oo7
+"dnf:oo7-daemon" = "latest"
 openssh = { os = "linux", names = { apt = "openssh-client", dnf = "openssh-clients" } }
 podman = { os = "linux" }
 
 [bootstrap.services]
+"oo7-daemon.service" = { scope = "user" }
 "podman.socket" = { scope = "user" }
 "ssh-agent.socket" = { scope = "user" }
 
