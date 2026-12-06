@@ -78,8 +78,13 @@ mise bootstrap --adopt itskyf/dotfiles --update --prune-dotfiles
 
 ## Why this design?
 
-- **`--adopt` over `--from`:** The Git checkout becomes the global mise configuration instead of remaining a separate bootstrap project.
-- **Source-controlled over history-based:** Git commits and PRs remain the source of truth rather than `mise dot track`.
-- **One group over per-file mappings:** New sources in `home/` deploy automatically with `symlink-each`; exceptions use explicit entries.
-- **No Git manifest:** `mise dot add` can capture new group files and `mise dot apply --prune` removes orphaned links; `.gitignore` controls Git tracking, not deployment.
-- **Isolated development tools:** `.mise/config.toml` and `.mise/mise.lock` are scoped to the repository rather than global tools.
+Mise supports three [repository workflows](https://mise.jdx.dev/bootstrap/from-repository.html):
+
+- Bootstrap project (`--from`): applies a standalone setup without adopting its configuration.
+- Global config (`--adopt`): uses a Git checkout as the active global configuration.
+- Setup repository (`--adopt`): restores and syncs tracked dotfiles through mise-managed history.
+
+This repository uses the global config workflow so that Git remains the source of truth for configuration, changes, and reviews.
+
+- **Directory-based dotfiles:** `home/` mirrors `~/` using `symlink-each`, with overrides for directory symlinks and templates. New files require neither individual mappings nor Git staging.
+- **Repository tooling:** `.mise/config.toml` and `.mise/mise.lock` keep linters and formatters scoped to this repository.
