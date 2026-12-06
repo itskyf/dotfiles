@@ -27,17 +27,16 @@ mise bootstrap --adopt itskyf/dotfiles --only packages,dotfiles --yes
 On Fedora WSL, configure [oo7 automatic unlock](https://docs.rs/crate/oo7-daemon/latest) once as your normal user (systemd 258 or newer). Use the existing keyring password if applicable, and skip credential creation if it already exists.
 
 ```bash
-mkdir --parents "${XDG_CONFIG_HOME:-$HOME/.config}/credstore.encrypted"
-systemd-ask-password --no-newline | systemd-creds encrypt --user --name=oo7.keyring-encryption-password - "${XDG_CONFIG_HOME:-$HOME/.config}/credstore.encrypted/oo7.keyring-encryption-password"
-systemctl --user enable oo7-daemon.service
-systemctl --user restart oo7-daemon.service
+mkdir --parents ~/.config/credstore.encrypted
+systemd-ask-password --no-newline | systemd-creds encrypt --user --name=oo7.keyring-encryption-password - ~/.config/credstore.encrypted/oo7.keyring-encryption-password
 ```
 
-Skip this step on Silverblue when the keyring is unlocked by desktop login. On APT-based distributions, use an available Secret Service provider instead. Keep credentials out of Git.
+Skip this step on Silverblue when the keyring is unlocked by desktop login. Keep credentials out of Git. If oo7 was already running when the credential was created, restart it once with `systemctl --user restart oo7-daemon.service`.
 
-Authenticate GitHub before completing bootstrap:
+Start services and authenticate GitHub before completing bootstrap:
 
 ```shell
+mise bootstrap --only services --yes
 MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth login --hostname github.com --git-protocol https
 MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth status --hostname github.com
 ```
