@@ -41,34 +41,9 @@ Once `gh auth status` reports `(keyring)`, run `mise bootstrap` to finish.
 
 ## Manage dotfiles
 
-```shell
-mise dot add ~/.config/example/config
-mise dot edit ~/.config/example/config
-mise dot edit --apply ~/.config/starship.toml
-mise dot status
-mise dot apply
-```
+See the mise [dotfiles documentation](https://mise.jdx.dev/dotfiles.html) for adding, editing, and applying dotfiles. Commit changes in `~/.config/mise`.
 
-To stop deploying a group-managed file, delete its source and prune its symlink:
-
-```shell
-cd ~/.config/mise
-git rm home/.config/example/config
-mise dot apply --prune
-```
-
-For whole-directory links such as `~/.config/fish` and `~/.config/nvim`, run `mise dot unapply <directory>` before removing the corresponding group entry and source.
-
-Review changes before committing:
-
-```shell
-cd ~/.config/mise
-git status --short
-git diff
-git add --all
-git diff --cached
-git commit --message "chore: update dotfiles"
-```
+To remove a dotfile, delete its source from `home/` and run `mise dot apply --prune`. For whole-directory symlinks (Fish and Neovim), run `mise dot unapply <path>` before removing the source and its config entry.
 
 ## Update
 
