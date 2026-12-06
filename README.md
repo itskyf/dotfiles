@@ -26,7 +26,7 @@ On Fedora WSL, [set a keyring password](https://docs.rs/crate/oo7-daemon/latest)
 
 ```shell
 mkdir --parents ~/.config/credstore.encrypted
-systemd-ask-password --no-newline | systemd-creds encrypt --user --name=oo7.keyring-encryption-password - ~/.config/credstore.encrypted/oo7.keyring-encryption-password
+systemd-ask-password -n | systemd-creds encrypt --user --name=oo7.keyring-encryption-password - ~/.config/credstore.encrypted/oo7.keyring-encryption-password
 ```
 
 Start services and sign in to GitHub:
