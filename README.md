@@ -62,4 +62,4 @@ Mise supports three [repository workflows](https://mise.jdx.dev/bootstrap/from-r
 This repository uses the global config workflow so that Git remains the source of truth for configuration, changes, and reviews.
 
 - **Directory-based dotfiles:** `home/` mirrors `~/` using `symlink-each`, with overrides for directory symlinks and templates. New files require neither individual mappings nor Git staging.
-- **Repository tooling:** `.mise/config.toml` and `.mise/mise.lock` keep linters and formatters scoped to this repository.
+- **Repository tooling:** `.mise/config.toml` and `.mise/mise.lock` keep linting tools reproducible across local development and CI, while global tools remain rolling.
