@@ -4,11 +4,9 @@ Source-controlled workstation setup with [mise](https://mise.jdx.dev/).
 
 ## Setup
 
-Install mise and review any existing `~/.config/mise` and conflicting dotfiles before adopting.
+Install mise and check existing dotfiles before adopting.
 
-### WSL 2
-
-Set the following in `/etc/wsl.conf` to enable systemd and [avoid Podman's shared mount warning](https://github.com/microsoft/WSL/issues/7477#issuecomment-1031102105):
+On WSL 2, edit `/etc/wsl.conf` to enable systemd and [fix Podman's mount warning](https://github.com/microsoft/WSL/issues/7477#issuecomment-1031102105):
 
 ```ini
 [boot]
@@ -16,24 +14,22 @@ systemd=true
 command="mount --make-rshared /"
 ```
 
-Run `wsl --shutdown` in Windows PowerShell and reopen the distribution.
+Run `wsl --shutdown` from Windows and reopen WSL.
 
-### Bootstrap
+Install packages and deploy dotfiles:
 
 ```shell
 mise bootstrap --adopt itskyf/dotfiles --only packages,dotfiles --yes
 ```
 
-On Fedora WSL, configure [oo7 automatic unlock](https://docs.rs/crate/oo7-daemon/latest) once as your normal user (systemd 258 or newer). Use the existing keyring password if applicable, and skip credential creation if it already exists.
+On Fedora WSL, [set a keyring password](https://docs.rs/crate/oo7-daemon/latest) once as your user (systemd 258+). Use the existing keyring password if you have one. Skip this on Silverblue or if the credential already exists.
 
-```bash
+```shell
 mkdir --parents ~/.config/credstore.encrypted
 systemd-ask-password --no-newline | systemd-creds encrypt --user --name=oo7.keyring-encryption-password - ~/.config/credstore.encrypted/oo7.keyring-encryption-password
 ```
 
-Skip this step on Silverblue when the keyring is unlocked by desktop login. Keep credentials out of Git. If oo7 was already running when the credential was created, restart it once with `systemctl --user restart oo7-daemon.service`.
-
-Start services and authenticate GitHub before completing bootstrap:
+Start services and sign in to GitHub:
 
 ```shell
 mise bootstrap --only services --yes
@@ -41,11 +37,7 @@ MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth login --hostname github.com --
 MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth status --hostname github.com
 ```
 
-Confirm that the token is stored in `(keyring)`, then finish:
-
-```shell
-mise bootstrap
-```
+Once `gh auth status` reports `(keyring)`, run `mise bootstrap` to finish.
 
 ## Manage dotfiles
 
