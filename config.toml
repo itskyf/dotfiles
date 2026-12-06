@@ -29,6 +29,7 @@ openssh = { os = "linux", names = { apt = "openssh-client", dnf = "openssh-clien
 podman = { os = "linux" }
 
 [bootstrap.services]
+"oo7-daemon.service" = { scope = "user" }
 "podman.socket" = { scope = "user" }
 "ssh-agent.socket" = { scope = "user" }
 
