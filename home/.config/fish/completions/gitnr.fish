@@ -1,0 +1,1 @@
+gitnr completions fish | source

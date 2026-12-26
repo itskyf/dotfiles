@@ -1,0 +1,62 @@
+{
+	"env": {
+		"CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
+		"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+	},
+	"skillOverrides": {
+		"twg-loom": "off",
+		"twg-operational-health": "off",
+		"twg-space-creation": "off",
+		"twg-status-rollups": "off"
+	},
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "[ -n \"$CLAUDE_ENV_FILE\" ] && echo 'eval \"$(mise hook-env --shell bash)\"' >> \"$CLAUDE_ENV_FILE\"; true"
+					}
+				]
+			}
+		]
+	},
+	"enabledPlugins": {
+		"aws-core@agent-toolkit-for-aws": true,
+		"aws-startup-advisor@agent-toolkit-for-aws": true,
+		"cc-plugin-telemetry@builtin": false,
+		"codebase-documentor-for-aws@agent-plugins-for-aws": true,
+		"databases-on-aws@agent-plugins-for-aws": true,
+		"deploy-on-aws@agent-plugins-for-aws": true,
+		"humanizer@humanizer": true,
+		"ponytail@ponytail": true
+	},
+	"extraKnownMarketplaces": {
+		"agent-plugins-for-aws": {
+			"source": {
+				"source": "github",
+				"repo": "awslabs/agent-plugins"
+			}
+		},
+		"agent-toolkit-for-aws": {
+			"source": {
+				"source": "github",
+				"repo": "aws/agent-toolkit-for-aws"
+			}
+		},
+		"humanizer": {
+			"source": {
+				"source": "github",
+				"repo": "blader/humanizer"
+			}
+		},
+		"ponytail": {
+			"source": {
+				"source": "github",
+				"repo": "DietrichGebert/ponytail"
+			}
+		}
+	},
+	"theme": "auto",
+	"switchModelsOnFlag": false
+}

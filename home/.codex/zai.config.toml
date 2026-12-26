@@ -1,0 +1,9 @@
+model_provider = "zai"
+model = "glm-5.4"
+model_catalog_json = "~/.codex/models.zai.json"
+model_reasoning_effort = "high"
+
+[model_providers.zai]
+name = "Z.AI"
+base_url = "https://api.z.ai/api/v1"
+auth = { command = "fnox", args = ["get", "ZAI_API_KEY"] }

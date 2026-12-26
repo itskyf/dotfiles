@@ -1,0 +1,9 @@
+{
+	"files": {
+		"includes": [
+			"**",
+			"!apm.lock.yaml",
+			"!home/.config/nvim/nvim-pack-lock.json"
+		]
+	}
+}

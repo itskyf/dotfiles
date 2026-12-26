@@ -1,0 +1,13 @@
+onboarding = false
+
+[terminal]
+default_shell = "fish"
+
+[theme]
+name = "catppuccin"
+auto_switch = true
+light_name = "catppuccin-latte"
+dark_name = "catppuccin-mocha"
+
+[theme.custom.dark]
+accent = "#b4befe"  # catppuccin-mocha Lavender
