@@ -1,0 +1,9 @@
+approvals_reviewer = "auto_review"
+web_search = "live"
+
+[marketplaces.ponytail]
+source_type = "git"
+source = "https://github.com/DietrichGebert/ponytail.git"
+
+[plugins."ponytail@ponytail"]
+enabled = true
