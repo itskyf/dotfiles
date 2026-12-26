@@ -1,0 +1,93 @@
+// Dependency order (mutating hooks: `fix`, `pre-commit`), so each step sees earlier edits:
+// pinner -> auto-fixing linter -> formatter -> read-only linter
+// `hooks["check"]` clears `depends` so read-only/CI checks run in parallel
+
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+skip_generated = true
+
+steps {
+  // Data Formats
+  ["tombi-format"] = Builtins.tombi_format
+  ["tombi"] = (Builtins.tombi) {
+    depends = "tombi-format"
+  }
+
+  // Markdown
+  ["rumdl"] = Builtins.rumdl
+  ["rumdl-format"] = (Builtins.rumdl_format) {
+    depends = "rumdl"
+  }
+
+  // Infrastructure
+  ["arbitre"] = (Builtins.arbitre) {
+    depends = "pinact"
+  }
+  ["pinact"] = Builtins.pinact
+
+  // JavaScript/TypeScript
+  ["biome"] = (Builtins.biome) {
+    depends = "arbitre"
+    glob = super.glob + List("**/*.jsonc", "**/*.yaml", "**/*.yml")
+  }
+
+  // Secrets
+  ["kingfisher"] = Builtins.kingfisher
+
+  // Lua
+  ["stylua"] = Builtins.stylua
+  ["selene"] = (Builtins.selene) {
+    depends = "stylua"
+  }
+
+  // Shell
+  ["shfmt"] = Builtins.shfmt
+  ["shellcheck"] = (Builtins.shellcheck) {
+    depends = "shfmt"
+  }
+
+  // Agent Skills
+  ["apm-audit"] {
+    allow_generated = true
+    workspace_indicator = "apm.yml"
+    dir = "{{workspace}}"
+    check = "apm audit --ci"
+  }
+
+  // Special Purpose
+  ["byte-order-marker"] = Builtins.byte_order_marker
+  ["check-added-large-files"] = Builtins.check_added_large_files
+  ["check-case-conflict"] = Builtins.check_case_conflict
+  ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
+  ["check-merge-conflict"] = Builtins.check_merge_conflict
+  ["check-shebang-scripts-are-executable"] = Builtins.check_shebang_scripts_are_executable
+  ["check-symlinks"] = Builtins.check_symlinks
+  ["destroyed-symlinks"] = Builtins.destroyed_symlinks
+  ["detect-private-key"] = Builtins.detect_private_key
+  ["fix-smart-quotes"] = Builtins.fix_smart_quotes
+  ["forbid-submodules"] = Builtins.forbid_submodules
+  ["mixed-line-ending"] = Builtins.mixed_line_ending
+  ["newlines"] = Builtins.newlines
+  ["trailing-whitespace"] = Builtins.trailing_whitespace
+}
+
+hooks {
+  ["check"] {
+    steps {
+      for (name, step in module.steps) {
+        when (step is Step && !step.depends.isEmpty) {
+          [name] = (step) {
+            depends = List()
+          }
+        }
+      }
+    }
+  }
+
+  ["commit-msg"] {
+    steps {
+      ["conventional-commit"] = Builtins.check_conventional_commit
+    }
+  }
+}

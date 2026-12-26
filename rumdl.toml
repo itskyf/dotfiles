@@ -1,0 +1,8 @@
+[global]
+disable = ["line-length"]
+
+[code-block-tools]
+enabled = true
+
+[code-block-tools.languages]
+shell = { lint = ["shellcheck"], format = ["shfmt"] }
