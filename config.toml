@@ -42,6 +42,9 @@ mode = "symlink-each"
 "~/.config/fish" = { mode = "symlink" }
 "~/.config/nvim" = { mode = "symlink" }
 "~/.config/starship.toml" = { mode = "template" }
+# Codex also writes to these files.
+"~/.codex/config.toml/shared" = { merge = true }
+"~/.codex/zai.config.toml/shared" = { merge = true }
 
 [env]
 _.path = ["{{ system_brew_prefix }}/bin"]
