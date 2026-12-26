@@ -9,11 +9,11 @@
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "mini.icons": {
-      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "rev": "a1cd71362cf7dbb60dd9cdcfbd3cda9665b2b4a4",
       "src": "https://github.com/nvim-mini/mini.icons"
     },
     "nvim-lspconfig": {
-      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
+      "rev": "f8af3741eff36b4034edcf7f624e461ce3e0d055",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-tree.lua": {
@@ -21,7 +21,7 @@
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
-      "rev": "0ea9b65612c28ea189430686c57c37df9b0b9551",
+      "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     }
   }
