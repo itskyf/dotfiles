@@ -1,10 +1,8 @@
-// Fixer order: auto-fixing linter -> formatter
+// `depends` orders fixers: linter -> lockfile -> formatter
 // `hooks["check"]` drops it so checks run in parallel
 
 amends "hk:/Config.pkl"
 import "hk:/Builtins.pkl"
-
-skip_generated = true
 
 steps {
   // Data Formats
@@ -19,6 +17,9 @@ steps {
 
   // Infrastructure
   ["arbitre"] = Builtins.arbitre
+  ["gh-actions-lock"] = (Builtins.gh_actions_lock) {
+    depends = "arbitre"
+  }
 
   // JavaScript/TypeScript
   ["biome"] = (Builtins.biome) {

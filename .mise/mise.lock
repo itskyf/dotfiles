@@ -35,39 +35,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-windows.zip"
 url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219348"
 
-[[tools."aqua:reemus-dev/gitnr"]]
-version = "0.3.1"
-backend = "aqua:reemus-dev/gitnr"
-specifiers = ["0.3.1"]
-unsupported_platforms = [
-    "linux-arm64",
-    "linux-arm64-musl",
-]
-
-[tools."aqua:reemus-dev/gitnr"."platforms.linux-x64"]
-checksum = "sha256:f4b7ca390171a439a4f2e8441895d6865b6d64f75a37bcd092a12f0c56029c1c"
-checksum_source = "mise-versions"
-url = "https://github.com/reemus-dev/gitnr/releases/download/v0.3.1/gitnr-linux-amd64"
-url_api = "https://api.github.com/repos/reemus-dev/gitnr/releases/assets/534703396"
-
-[tools."aqua:reemus-dev/gitnr"."platforms.linux-x64-musl"]
-checksum = "sha256:f4b7ca390171a439a4f2e8441895d6865b6d64f75a37bcd092a12f0c56029c1c"
-checksum_source = "mise-versions"
-url = "https://github.com/reemus-dev/gitnr/releases/download/v0.3.1/gitnr-linux-amd64"
-url_api = "https://api.github.com/repos/reemus-dev/gitnr/releases/assets/534703396"
-
-[tools."aqua:reemus-dev/gitnr"."platforms.macos-arm64"]
-checksum = "sha256:aedb9e6afc16dbc11d4d8b84a2ef5f9c25242b9186e4238ed9ab824dbba4669f"
-checksum_source = "mise-versions"
-url = "https://github.com/reemus-dev/gitnr/releases/download/v0.3.1/gitnr-macos-arm64"
-url_api = "https://api.github.com/repos/reemus-dev/gitnr/releases/assets/534703240"
-
-[tools."aqua:reemus-dev/gitnr"."platforms.windows-x64"]
-checksum = "sha256:ff8be02c3fe01984ac93a057d6dc97a0e468ea3c75831f79e6f1a3a4abaaae7d"
-checksum_source = "mise-versions"
-url = "https://github.com/reemus-dev/gitnr/releases/download/v0.3.1/gitnr-win-amd64.exe"
-url_api = "https://api.github.com/repos/reemus-dev/gitnr/releases/assets/534704501"
-
 [[tools.arbitre]]
 version = "3.2.0"
 backend = "packslip:github.com/jdx/arbitre"
@@ -142,6 +109,47 @@ provenance = "github-attestations"
 checksum = "sha256:4079a3bdc2b0eac898ac626831b779bd8547236a10cbbbe2138a005b2e9f3ecd"
 url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.12/biome-win32-x64.exe"
 url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/923685201"
+provenance = "github-attestations"
+
+[[tools.gh-actions-lock]]
+version = "0.5.1"
+backend = "aqua:github/gh-actions-lock"
+specifiers = ["0.5.1"]
+
+[tools.gh-actions-lock."platforms.linux-arm64"]
+checksum = "sha256:b51f0ba96784950bf945272c7e0d3f9fb4c53d378b37070f8eb6cdbe71b190a8"
+url = "https://github.com/github/gh-actions-lock/releases/download/v0.5.1/linux-arm64"
+url_api = "https://api.github.com/repos/github/gh-actions-lock/releases/assets/769472040"
+provenance = "github-attestations"
+
+[tools.gh-actions-lock."platforms.linux-arm64-musl"]
+checksum = "sha256:b51f0ba96784950bf945272c7e0d3f9fb4c53d378b37070f8eb6cdbe71b190a8"
+url = "https://github.com/github/gh-actions-lock/releases/download/v0.5.1/linux-arm64"
+url_api = "https://api.github.com/repos/github/gh-actions-lock/releases/assets/769472040"
+provenance = "github-attestations"
+
+[tools.gh-actions-lock."platforms.linux-x64"]
+checksum = "sha256:94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a"
+url = "https://github.com/github/gh-actions-lock/releases/download/v0.5.1/linux-amd64"
+url_api = "https://api.github.com/repos/github/gh-actions-lock/releases/assets/769472046"
+provenance = "github-attestations"
+
+[tools.gh-actions-lock."platforms.linux-x64-musl"]
+checksum = "sha256:94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a"
+url = "https://github.com/github/gh-actions-lock/releases/download/v0.5.1/linux-amd64"
+url_api = "https://api.github.com/repos/github/gh-actions-lock/releases/assets/769472046"
+provenance = "github-attestations"
+
+[tools.gh-actions-lock."platforms.macos-arm64"]
+checksum = "sha256:223fa3e843a560a23964a5d0e037f500ad42b4e0c57b995f1ec99766355ae11e"
+url = "https://github.com/github/gh-actions-lock/releases/download/v0.5.1/darwin-arm64"
+url_api = "https://api.github.com/repos/github/gh-actions-lock/releases/assets/769471972"
+provenance = "github-attestations"
+
+[tools.gh-actions-lock."platforms.windows-x64"]
+checksum = "sha256:24377e9ed1f53d131157649741ac003fd563f0b4d21b4a7a978881f67a412888"
+url = "https://github.com/github/gh-actions-lock/releases/download/v0.5.1/windows-amd64.exe"
+url_api = "https://api.github.com/repos/github/gh-actions-lock/releases/assets/769472087"
 provenance = "github-attestations"
 
 [[tools.hk]]

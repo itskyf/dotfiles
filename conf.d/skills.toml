@@ -4,19 +4,31 @@ skills.auto_sync = true
 skills.dirs = [".agents/skills", ".claude/skills"]
 skills.prune = true
 
+[skills.agent-browser]
+ref = "d0f06133e8e30f699c6ac7d435e4dd04c899beea"  # v0.45.1
+source = "github:vercel-labs/agent-browser"
+
 [skills.commit-message-storyteller]
-source = "github:github/awesome-copilot"
 ref = "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e"  # main
+source = "github:github/awesome-copilot"
 
 [skills.conventional-branch]
-source = "github:github/awesome-copilot"
 ref = "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e"  # main
+source = "github:github/awesome-copilot"
+
+[skills.gh-actions-lock]
+ref = "d68b1a345a0aa02cf870cd0e0d78418d492d280d"  # v0.5.1
+source = "github:github/gh-actions-lock"
+
+[skills.gh-pr-artifact]
+ref = "623c37aff99ce6b672a6aae52a7d004f62298146"  # v0.5.1
+source = "github:github/gh-pr-artifact"
 
 [skills.gh-stack]
-source = "github:github/gh-stack"
 ref = "2a49e6751238633db504655d8a8eba3e433e827d"  # v0.3.0
+source = "github:github/gh-stack"
 
 [skills.herdr]
-source = "github:herdrdev/herdr"
 path = "skills/herdr"
 ref = "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01"  # v0.9.5
+source = "github:herdrdev/herdr"

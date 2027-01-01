@@ -24,6 +24,8 @@ Install packages and deploy dotfiles:
 mise bootstrap --adopt itskyf/dotfiles --only packages,dotfiles --yes
 ```
 
+Put the age key for fnox in `~/.config/fnox/age.txt`.
+
 On Fedora WSL, [set a keyring password](https://docs.rs/crate/oo7-daemon/latest) once as your user (systemd 258+).
 Use the existing keyring password if you have one.
 Skip this on Silverblue or if the credential already exists.
@@ -37,11 +39,9 @@ Start services and sign in to GitHub:
 
 ```shell
 mise bootstrap --only services --yes
-MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth login --hostname github.com --git-protocol https
-MISE_EXEC_AUTO_INSTALL=false mise exec -- gh auth status --hostname github.com
+mise exec github-cli@latest -- gh auth login --hostname github.com --git-protocol https
+mise exec github-cli@latest -- gh auth status --hostname github.com
 ```
-
-Put the age key for fnox in `~/.config/fnox/age.txt`.
 
 Once `gh auth status` reports `(keyring)`, run `mise bootstrap` to finish.
 
@@ -50,9 +50,11 @@ Once `gh auth status` reports `(keyring)`, run `mise bootstrap` to finish.
 See the mise [dotfiles documentation](https://mise.jdx.dev/dotfiles.html) for adding, editing, and applying dotfiles.
 Commit changes in `~/.config/mise`.
 
-To remove a dotfile, delete its source from `home/` and run `mise dot apply --prune`.
-If it has an entry in [`config.toml`](config.toml), remove that entry too.
-If that entry uses `mode = "symlink"`, run `mise dot unapply <path>` before removing either.
+To remove a dotfile that a dotfile group deploys, delete its source from `home/` and any entry for it in [`config.toml`](config.toml), then run `mise dot apply --prune`.
+
+Pruning does not cover entries in `[dotfiles]`.
+For one of those, run `mise dot unapply <path>` before removing its source and entry.
+`unapply` leaves merged keys in place, so remove those by hand.
 
 ## Update
 
