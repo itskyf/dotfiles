@@ -1,0 +1,4 @@
+online: true
+rules:
+  missing-version-comment: error
+  ref-version-mismatch: error

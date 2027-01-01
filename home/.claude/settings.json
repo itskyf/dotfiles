@@ -1,0 +1,48 @@
+{
+	"enabledPlugins": {
+		"cc-plugin-telemetry@builtin": false,
+		"humanizer@humanizer": true,
+		"mattpocock-skills@mattpocock": true,
+		"mise@mise": true,
+		"ponytail@ponytail": true
+	},
+	"env": {
+		"CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
+		"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+	},
+	"extraKnownMarketplaces": {
+		"humanizer": {
+			"source": {
+				"source": "github",
+				"repo": "blader/humanizer"
+			}
+		},
+		"mattpocock": {
+			"source": {
+				"source": "github",
+				"repo": "mattpocock/skills"
+			}
+		},
+		"mise": {
+			"source": {
+				"source": "url",
+				"url": "https://mise.jdx.dev/claude-code/marketplace.json"
+			}
+		},
+		"ponytail": {
+			"source": {
+				"source": "github",
+				"repo": "DietrichGebert/ponytail"
+			}
+		}
+	},
+	"skillOverrides": {
+		"mise": "off",
+		"twg-loom": "off",
+		"twg-operational-health": "off",
+		"twg-space-creation": "off",
+		"twg-status-rollups": "off"
+	},
+	"switchModelsOnFlag": false,
+	"theme": "auto"
+}

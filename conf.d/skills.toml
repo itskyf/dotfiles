@@ -1,0 +1,22 @@
+[settings]
+experimental = true  # Remove once https://mise.jdx.dev/dev-tools/skills.html is stable.
+skills.auto_sync = true
+skills.dirs = [".agents/skills", ".claude/skills"]
+skills.prune = true
+
+[skills.commit-message-storyteller]
+source = "github:github/awesome-copilot"
+ref = "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e"  # main
+
+[skills.conventional-branch]
+source = "github:github/awesome-copilot"
+ref = "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e"  # main
+
+[skills.gh-stack]
+source = "github:github/gh-stack"
+ref = "2a49e6751238633db504655d8a8eba3e433e827d"  # v0.3.0
+
+[skills.herdr]
+source = "github:herdrdev/herdr"
+path = "skills/herdr"
+ref = "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01"  # v0.9.5

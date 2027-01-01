@@ -1,0 +1,8 @@
+[commands]
+"Mise Bootstrap Packages" = "mise bootstrap packages upgrade --yes"
+
+[misc]
+disable = [
+  "github_cli_skills",
+  "skills",
+]
