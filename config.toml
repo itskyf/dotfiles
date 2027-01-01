@@ -1,31 +1,31 @@
+[bootstrap.plugins]
+gh = "https://github.com/canoypa/mise-gh-extensions#49bbb006e2014476537ba8aace5ab5dfde74f49b"
+
 [bootstrap.packages]
-"brew:bat" = "latest"
-"brew:bubblewrap" = "latest"
+# Source-only releases; no mise backend can install it.
 "brew:chafa" = "latest"
-"brew:fd" = "latest"
+# The login shell must not depend on mise or its trust state.
 "brew:fish" = "latest"
-"brew:gh" = "latest"
-"brew:git-delta" = "latest"
-"brew:git-lfs" = "latest"
-"brew:herdr" = "latest"
-"brew:jq" = "latest"
-"brew:ripgrep" = "latest"
-"brew:sk" = "latest"
-"brew:starship" = "latest"
-"brew:topgrade" = "latest"
-"brew:zoxide" = "latest"
+
+# Build requirements of tree-sitter and Node.js 25+ on Linux.
 # https://github.com/nvim-treesitter/nvim-treesitter#requirements
+# https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
 curl = { os = "linux" }
 gcc = { os = "linux" }
+libatomic = { names = { apt = "libatomic1" }, os = "linux" }
 tar = { os = "linux" }
-# Official Node.js 25+ Linux binaries require libatomic at runtime.
-# https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
-libatomic = { os = "linux", names = { apt = "libatomic1" } }
+
+# Homebrew has no macOS build of bubblewrap.
+bubblewrap = { os = "linux" }
+openssh = { names = { apt = "openssh-client", dnf = "openssh-clients" }, os = "linux" }
+podman-docker = { os = "linux" }
 # Debian/Ubuntu rust-oo7 only provides the Rust library, not the daemon.
 # https://tracker.debian.org/pkg/rust-oo7
 "dnf:oo7-daemon" = "latest"
-openssh = { os = "linux", names = { apt = "openssh-client", dnf = "openssh-clients" } }
-podman-docker = { os = "linux" }
+
+"gh:github/gh-actions-lock" = "latest"
+"gh:github/gh-pr-artifact" = "latest"
+"gh:github/gh-stack" = "latest"
 
 [bootstrap.services]
 "oo7-daemon.service" = { scope = "user" }
@@ -36,12 +36,14 @@ podman-docker = { os = "linux" }
 # Each agent reads its own global instruction file.
 "~/.claude/CLAUDE.md" = { source = ".codex/AGENTS.md" }
 "~/.codex/AGENTS.md" = {}
-"~/.config/fish" = { mode = "symlink" }
-"~/.config/nvim" = { mode = "symlink" }
-"~/.config/starship.toml" = { mode = "template" }
+
 # Codex also writes to these files.
 "~/.codex/config.toml/shared" = { merge = true, prune = true }
 "~/.codex/zai.config.toml/shared" = { merge = true, prune = true }
+
+"~/.config/fish" = { mode = "symlink" }
+"~/.config/nvim" = { mode = "symlink" }
+"~/.config/starship.toml" = { mode = "template" }
 
 [env]
 _.path = ["{{ system_brew_prefix }}/bin"]
@@ -55,24 +57,38 @@ tool_update.global_auto = true
 
 [tools]
 # Neovim and its language tools.
-"aqua:neovim/neovim" = "0.13"
+"aqua:neovim/neovim" = { version = "0.13" }
 biome = { version = "latest" }
 "github:docker/docker-language-server" = { version = "latest" }
-"github:EmmyLuaLs/emmylua-analyzer-rust" = { version = "latest", matching_regex = "^emmylua_ls-" }
-"github:redhat-developer/vscode-xml" = { version = "latest", rename_exe = "lemminx" }
+"github:EmmyLuaLs/emmylua-analyzer-rust" = { matching_regex = "^emmylua_ls-", version = "latest" }
+"github:redhat-developer/vscode-xml" = { rename_exe = "lemminx", version = "latest" }
 node = { version = "latest" }
 "npm:bash-language-server" = { version = "latest" }
 "npm:fish-lsp" = { version = "latest" }
 "npm:yaml-language-server" = { version = "latest" }
 tombi = { version = "latest" }
 tree-sitter = { version = "latest" }
+
 # Command-line tools.
+"aqua:reemus-dev/gitnr" = { version = "latest" }
 aws = { version = "latest" }
+bat = { version = "latest" }
 bitwarden = { version = "latest" }
+delta = { version = "latest" }
+fd = { version = "latest" }
 fnox = { version = "latest" }
+github-cli = { version = "latest" }
 "github:prooflinedev/yek" = { version = "latest" }
+git-lfs = { version = "latest" }
+herdr = { version = "latest" }
+jq = { version = "latest" }
 mole = { version = "latest" }
-"npm:@playwright/cli" = { version = "latest" }
+"npm:agent-browser" = { version = "latest" }  # Remove `npm:` once https://github.com/vercel-labs/agent-browser/issues/1983 is fixed.
 pitchfork = { version = "latest" }
+ripgrep = { version = "latest" }
+skim = { version = "latest" }  # sk
+starship = { version = "latest" }
+topgrade = { version = "latest" }
 twg = { version = "latest" }
 uv = { version = "latest" }
+zoxide = { version = "latest" }

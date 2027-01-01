@@ -17,19 +17,19 @@ jobs:
     # Allow for slow tool downloads.
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       # https://mise.jdx.dev/continuous-integration.html#trusted-cache
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/mise/downloads-cas
           key: mise-downloads-${{ runner.os }}-${{ hashFiles('.mise/mise.lock') }}
       # Use hk-action's `mise` input instead once it can pass `cache: false`.
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@v5.2.10
         with:
           cache: false
-      - uses: jdx/hk-action@3d8a3bd5c16d494548df6271896e65bea2187d60 # v0.1.1
+      - uses: jdx/hk-action@v0.1.1
         env:
           # Avoid GitHub API rate limits in `arbitre`.
           GITHUB_TOKEN: ${{ github.token }}
