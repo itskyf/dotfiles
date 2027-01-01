@@ -1,0 +1,57 @@
+approvals_reviewer = "auto_review"
+web_search = "live"
+
+[marketplaces.agent-plugins-for-aws]
+source_type = "git"
+source = "https://github.com/awslabs/agent-plugins.git"
+
+[marketplaces.agent-toolkit-for-aws]
+source_type = "git"
+source = "https://github.com/aws/agent-toolkit-for-aws.git"
+
+[marketplaces.goland-codex-marketplace]
+source_type = "git"
+source = "https://github.com/JetBrains/go-modern-guidelines.git"
+
+[marketplaces.mise]
+source_type = "git"
+source = "https://github.com/jdx/mise.git"
+sparse_paths = [".agents/plugins", "packaging/agents/mise"]
+
+[marketplaces.ponytail]
+source_type = "git"
+source = "https://github.com/DietrichGebert/ponytail.git"
+
+[marketplaces.terragrunt-skill]
+source_type = "git"
+source = "https://github.com/kevin-burns/terragrunt-skill.git"
+
+# Repositories enable the disabled plugins in their own `.codex/config.toml`.
+[plugins."aws-core@agent-toolkit-for-aws"]
+enabled = false
+
+[plugins."codebase-documentor-for-aws@agent-plugins-for-aws"]
+enabled = false
+
+[plugins."databases-on-aws@agent-plugins-for-aws"]
+enabled = false
+
+[plugins."deploy-on-aws@agent-plugins-for-aws"]
+enabled = false
+
+[plugins."mise@mise"]
+enabled = true
+
+[plugins."modern-go-guidelines@goland-codex-marketplace"]
+enabled = false
+
+[plugins."ponytail@ponytail"]
+enabled = true
+
+[plugins."terragrunt-skill@terragrunt-skill"]
+enabled = false
+
+# Hide the duplicate of the plugin's skill.
+[[skills.config]]
+name = "mise"
+enabled = false
