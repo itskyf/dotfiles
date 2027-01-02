@@ -66,7 +66,7 @@ require("nvim-tree").setup({
 		},
 	},
 })
--- Ctrl-P follows the common Quick Open convention used by many editors.
+-- Ctrl-P is the common Quick Open shortcut.
 vim.keymap.set("n", "<C-p>", fzf.global, { desc = "Find files, buffers, symbols" })
 
 vim.keymap.set("n", "<C-l>", fzf.live_grep, { desc = "Search text in project" })

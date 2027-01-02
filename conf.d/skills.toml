@@ -1,6 +1,7 @@
 [settings]
 experimental = true  # Remove once https://mise.jdx.dev/dev-tools/skills.html is stable.
 skills.auto_sync = true
+skills.builtin_sync = false  # Provided by the mise plugin.
 skills.dirs = [".agents/skills", ".claude/skills"]
 skills.prune = true
 
