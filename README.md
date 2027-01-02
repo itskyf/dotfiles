@@ -8,14 +8,20 @@ The [contribution guide](CONTRIBUTING.md) holds the conventions that other repos
 
 ### Prerequisites
 
-- [Install mise](https://mise.jdx.dev/installing-mise.html) and check existing dotfiles before adopting.
-
 - On WSL 2, edit `/etc/wsl.conf` to enable systemd and [fix Podman's mount warning](https://github.com/microsoft/WSL/issues/7477#issuecomment-1031102105), then run `wsl --shutdown` from Windows and reopen WSL:
 
   ```ini
   [boot]
   systemd=true
   command="mount --make-rshared /"
+  ```
+
+- Install [mise](https://mise.jdx.dev/installing-mise.html) and check existing dotfiles before adopting.
+
+- On Fedora, upgrade system packages:
+
+  ```shell
+  sudo dnf upgrade --assumeyes --refresh
   ```
 
 - On Fedora WSL (systemd 258+), [set a keyring password](https://docs.rs/crate/oo7-daemon/latest) unless the credential already exists.
