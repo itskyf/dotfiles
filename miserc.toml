@@ -1,0 +1,2 @@
+# Load `config.ostree.toml` on Silverblue.
+env = ["{% if '/run/ostree-booted' is exists %}ostree{% endif %}"]

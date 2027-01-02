@@ -13,14 +13,13 @@ Usage: ${program_name} [--help]
 Copy UTF-8 text from standard input to the system clipboard.
 
 Supported platforms:
-  WSL      Windows PowerShell 5.1 (powershell.exe)
-  Wayland  wl-copy
-  macOS    pbcopy
+  WSL      Windows PowerShell 5.1 (powershell.exe)
+  Wayland  wl-copy
 
 Examples:
-  ${program_name} < file.txt
-  cat file.txt | ${program_name}
-  printf '%s' 'Hello' | ${program_name}
+  ${program_name} < file.txt
+  cat file.txt | ${program_name}
+  printf '%s' 'Hello' | ${program_name}
 EOF
 }
 
@@ -47,10 +46,8 @@ case "$#" in
 	;;
 esac
 
-if [[ "$(uname -s)" == Darwin ]]; then
-	clipboard_command="pbcopy"
-elif [[ -n "${WSL_DISTRO_NAME:-}" || "$(uname -r)" == *icrosoft* ]]; then
-	clipboard_command="powershell.exe"
+if [[ -n "${WSL_DISTRO_NAME:-}" || "$(uname -r)" == *icrosoft* ]]; then
+	clipboard_command=$(wslpath 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe')
 elif [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
 	clipboard_command="wl-copy"
 else
@@ -59,13 +56,13 @@ else
 fi
 
 if ! command -v "${clipboard_command}" >/dev/null 2>&1; then
-	printf 'Error: %s was not found in PATH.\n' "${clipboard_command}" >&2
+	printf 'Error: %s was not found.\n' "${clipboard_command}" >&2
 	exit 127
 fi
 
 case "${clipboard_command}" in
-powershell.exe)
-	powershell.exe \
+*/powershell.exe)
+	"${clipboard_command}" \
 		-NoLogo \
 		-NoProfile \
 		-NonInteractive \

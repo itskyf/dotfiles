@@ -37,7 +37,6 @@
 		}
 	},
 	"skillOverrides": {
-		"mise": "off",
 		"twg-loom": "off",
 		"twg-operational-health": "off",
 		"twg-space-creation": "off",

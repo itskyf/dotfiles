@@ -26,7 +26,7 @@ source = "https://github.com/DietrichGebert/ponytail.git"
 source_type = "git"
 source = "https://github.com/kevin-burns/terragrunt-skill.git"
 
-# Repositories enable the disabled plugins in their own `.codex/config.toml`.
+# Repositories enable disabled plugins themselves.
 [plugins."aws-core@agent-toolkit-for-aws"]
 enabled = false
 
@@ -49,9 +49,4 @@ enabled = false
 enabled = true
 
 [plugins."terragrunt-skill@terragrunt-skill"]
-enabled = false
-
-# Hide the duplicate of the plugin's skill.
-[[skills.config]]
-name = "mise"
 enabled = false

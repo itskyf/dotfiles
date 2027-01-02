@@ -2,30 +2,30 @@
 gh = "https://github.com/canoypa/mise-gh-extensions#49bbb006e2014476537ba8aace5ab5dfde74f49b"
 
 [bootstrap.packages]
-# Source-only releases; no mise backend can install it.
-"brew:chafa" = "latest"
-# The login shell must not depend on mise or its trust state.
-"brew:fish" = "latest"
-
-# Build requirements of tree-sitter and Node.js 25+ on Linux.
 # https://github.com/nvim-treesitter/nvim-treesitter#requirements
+curl = { os = "linux", version = "latest" }
+gcc = { os = "linux", version = "latest" }
+tar = { os = "linux", version = "latest" }
+
+# Node.js 25+ runtime dependency.
 # https://github.com/nodejs/node/blob/main/BUILDING.md#official-binary-platforms-and-toolchains
-curl = { os = "linux" }
-gcc = { os = "linux" }
-libatomic = { names = { apt = "libatomic1" }, os = "linux" }
-tar = { os = "linux" }
+libatomic = { names = { apt = "libatomic1" }, os = "linux", version = "latest" }
 
-# Homebrew has no macOS build of bubblewrap.
-bubblewrap = { os = "linux" }
-openssh = { names = { apt = "openssh-client", dnf = "openssh-clients" }, os = "linux" }
-podman-docker = { os = "linux" }
-# Debian/Ubuntu rust-oo7 only provides the Rust library, not the daemon.
-# https://tracker.debian.org/pkg/rust-oo7
-"dnf:oo7-daemon" = "latest"
+# https://code.claude.com/docs/en/sandbox-setup#linux-and-wsl2
+bubblewrap = { os = "linux", version = "latest" }
+socat = { os = "linux", version = "latest" }
 
-"gh:github/gh-actions-lock" = "latest"
-"gh:github/gh-pr-artifact" = "latest"
-"gh:github/gh-stack" = "latest"
+# Provide the units in `[bootstrap.services]`.
+"dnf:oo7-daemon" = { version = "latest" }  # No daemon on Debian or Ubuntu: https://tracker.debian.org/pkg/rust-oo7
+openssh = { names = { apt = "openssh-client", dnf = "openssh-clients" }, os = "linux", version = "latest" }
+podman-docker = { os = "linux", version = "latest" }
+
+# Remove once AWS ships a Linux archive: https://github.com/aws/session-manager-plugin/issues/30
+"dnf:session-manager-plugin" = { os = "linux/x64", sha256 = "fc19705659ba96c8f007c9f421f6787abeb834c249f5c5cb0b1f595408249a12", url = "https://s3.amazonaws.com/session-manager-downloads/plugin/1.2.936.0/linux_64bit/session-manager-plugin.rpm", version = "latest" }
+
+"gh:github/gh-actions-lock" = { version = "latest" }
+"gh:github/gh-pr-artifact" = { version = "latest" }
+"gh:github/gh-stack" = { version = "latest" }
 
 [bootstrap.services]
 "oo7-daemon.service" = { scope = "user" }
@@ -37,6 +37,9 @@ podman-docker = { os = "linux" }
 "~/.claude/CLAUDE.md" = { source = ".codex/AGENTS.md" }
 "~/.codex/AGENTS.md" = {}
 
+"~/.bashrc/fish" = { source = ".bashrc.bash", template = "tera" }
+"~/.zshrc/fish" = { source = ".bashrc.bash", template = "tera" }
+
 # Codex also writes to these files.
 "~/.codex/config.toml/shared" = { merge = true, prune = true }
 "~/.codex/zai.config.toml/shared" = { merge = true, prune = true }
@@ -44,15 +47,14 @@ podman-docker = { os = "linux" }
 "~/.config/fish" = { mode = "symlink" }
 "~/.config/nvim" = { mode = "symlink" }
 "~/.config/starship.toml" = { mode = "template" }
-
-[env]
-_.path = ["{{ system_brew_prefix }}/bin"]
+"~/.local/bin/pbcopy" = { variants = [{ os = "linux" }] }  # macOS has its own.
 
 [settings]
 dotfiles.root = "{{ mise_config_dir }}"
 github.credential_command = "gh auth token"
 paranoid = true
 self_update.auto = true
+system_packages.ostree = "layer"  # Allow dnf packages on Silverblue.
 tool_update.global_auto = true
 
 [tools]
@@ -69,24 +71,30 @@ node = { version = "latest" }
 tombi = { version = "latest" }
 tree-sitter = { version = "latest" }
 
+# Coding agents and their tools.
+claude = { version = "latest" }
+codex = { version = "latest" }
+herdr = { version = "latest" }
+"npm:agent-browser" = { version = "latest" }  # Remove `npm:` once https://github.com/vercel-labs/agent-browser/issues/1983 is fixed.
+
 # Command-line tools.
 "aqua:reemus-dev/gitnr" = { version = "latest" }
 aws = { version = "latest" }
 bat = { version = "latest" }
 bitwarden = { version = "latest" }
+"conda:chafa" = { version = "latest" }
 delta = { version = "latest" }
 fd = { version = "latest" }
+fish = { version = "latest" }
 fnox = { version = "latest" }
+git-lfs = { version = "latest" }
 github-cli = { version = "latest" }
 "github:prooflinedev/yek" = { version = "latest" }
-git-lfs = { version = "latest" }
-herdr = { version = "latest" }
 jq = { version = "latest" }
 mole = { version = "latest" }
-"npm:agent-browser" = { version = "latest" }  # Remove `npm:` once https://github.com/vercel-labs/agent-browser/issues/1983 is fixed.
 pitchfork = { version = "latest" }
 ripgrep = { version = "latest" }
-skim = { version = "latest" }  # sk
+skim = { version = "latest" }
 starship = { version = "latest" }
 topgrade = { version = "latest" }
 twg = { version = "latest" }
